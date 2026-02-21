@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container auth-container">
+        <h1>Result: {{ result.quiz_title }}</h1>
+        <div class="result-box">
+            <p><strong>Total Questions:</strong> {{ result.total }}</p>
+            <p><strong>Correct Answers:</strong> {{ result.score }}</p>
+            <p><strong>Wrong Answers:</strong> {{ wrong_answers }}</p>
+            <p><strong>Score Percentage:</strong> {{ percentage }}%</p>
+            <p><strong>Submitted At:</strong> {{ result.timestamp }}</p>
+        </div>
+        <p><a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a></p>
+    </div>
+</body>
+</html>

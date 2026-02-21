@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <h1>Welcome, {{ session.get('name') }}</h1>
+            <nav>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="table-card">
+            <h2>Available Quizzes</h2>
+            <table>
+                <thead>
+                    <tr><th>Title</th><th>Description</th><th>Time Limit</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for quiz in quizzes %}
+                    <tr>
+                        <td>{{ quiz.title }}</td>
+                        <td>{{ quiz.description }}</td>
+                        <td>{{ quiz.time_limit }} min</td>
+                        <td><a class="btn-inline" href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">Start</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4">No quizzes available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="table-card">
+            <h2>My Results</h2>
+            <table>
+                <thead>
+                    <tr><th>Quiz</th><th>Score</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    {% for result in my_results %}
+                    <tr>
+                        <td>{{ result.title }}</td>
+                        <td>{{ result.score }}/{{ result.total }}</td>
+                        <td>{{ result.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">No attempts yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>

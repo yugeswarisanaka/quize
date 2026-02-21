@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ 'Edit Quiz' if is_edit else 'Create Quiz' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container auth-container">
+        <h1>{{ 'Edit Quiz' if is_edit else 'Create Quiz' }}</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="form-card">
+            <label>Title</label>
+            <input type="text" name="title" required value="{{ quiz.title if quiz else '' }}" />
+
+            <label>Description</label>
+            <textarea name="description" required>{{ quiz.description if quiz else '' }}</textarea>
+
+            <label>Time Limit (minutes)</label>
+            <input type="number" name="time_limit" min="1" required value="{{ quiz.time_limit if quiz else '' }}" />
+
+            <button type="submit">{{ 'Update Quiz' if is_edit else 'Create Quiz' }}</button>
+        </form>
+
+        <p><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a></p>
+    </div>
+</body>
+</html>
