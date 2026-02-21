@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ quiz.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <h1>{{ quiz.title }}</h1>
+            <div class="timer">Time left: <span id="timeRemaining" data-minutes="{{ quiz.time_limit }}">--:--</span></div>
+        </header>
+
+        <p>{{ quiz.description }}</p>
+
+        <form method="POST" id="quizForm" class="quiz-form">
+            {% for q in questions %}
+                <div class="question-card" data-question-index="{{ loop.index0 }}">
+                    <h3>Q{{ loop.index }}. {{ q.question }}</h3>
+                    <label><input type="radio" name="question_{{ q.id }}" value="A" required /> A. {{ q.option_a }}</label>
+                    <label><input type="radio" name="question_{{ q.id }}" value="B" /> B. {{ q.option_b }}</label>
+                    <label><input type="radio" name="question_{{ q.id }}" value="C" /> C. {{ q.option_c }}</label>
+                    <label><input type="radio" name="question_{{ q.id }}" value="D" /> D. {{ q.option_d }}</label>
+                </div>
+            {% endfor %}
+
+            <div class="quiz-controls">
+                <button type="button" id="prevBtn">Previous</button>
+                <button type="button" id="nextBtn">Next</button>
+                <button type="submit" id="submitBtn">Submit Quiz</button>
+            </div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

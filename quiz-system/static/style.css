@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #333;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 24px auto;
+}
+
+.auth-container {
+    width: min(600px, 92%);
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar a,
+a {
+    color: #304ffe;
+    text-decoration: none;
+}
+
+.form-card,
+.table-card,
+.result-box,
+.question-card,
+.stat-card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input,
+textarea,
+select,
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button,
+.btn-inline {
+    background: #304ffe;
+    color: #fff !important;
+    border: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+button:hover,
+.btn-inline:hover {
+    background: #1f3bd9;
+}
+
+.inline-form {
+    display: inline;
+}
+
+button.danger {
+    background: #e53935;
+}
+
+button.danger:hover {
+    background: #c62828;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid #e6e6e6;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.alert.success {
+    background: #d7ffd9;
+    color: #116420;
+}
+
+.alert.error {
+    background: #ffe0e0;
+    color: #8a1f1f;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.quiz-form .question-card {
+    display: none;
+}
+
+.quiz-form .question-card.active {
+    display: block;
+}
+
+.quiz-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.quiz-controls button {
+    width: auto;
+    min-width: 120px;
+}
+
+.timer {
+    font-size: 18px;
+    font-weight: bold;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

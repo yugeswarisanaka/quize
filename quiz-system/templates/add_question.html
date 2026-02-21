@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <h1>Add Questions - {{ quiz.title }}</h1>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="form-card">
+            <label>Question</label>
+            <textarea name="question" required></textarea>
+
+            <label>Option A</label>
+            <input type="text" name="option_a" required />
+
+            <label>Option B</label>
+            <input type="text" name="option_b" required />
+
+            <label>Option C</label>
+            <input type="text" name="option_c" required />
+
+            <label>Option D</label>
+            <input type="text" name="option_d" required />
+
+            <label>Correct Option</label>
+            <select name="correct_option" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+
+            <button type="submit">Add Question</button>
+        </form>
+
+        <section class="table-card">
+            <h2>Existing Questions</h2>
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Question</th><th>Correct</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in questions %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ item.question }}</td>
+                        <td>{{ item.correct_option }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">No questions added yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>

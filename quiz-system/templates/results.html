@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <h1>Quiz Results</h1>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+        <section class="table-card">
+            <table>
+                <thead>
+                    <tr><th>Student</th><th>Email</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Timestamp</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>{{ item.student_name }}</td>
+                        <td>{{ item.student_email }}</td>
+                        <td>{{ item.quiz_title }}</td>
+                        <td>{{ item.score }}/{{ item.total }}</td>
+                        <td>{{ '%.2f'|format((item.score / item.total) * 100) }}%</td>
+                        <td>{{ item.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No results available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
